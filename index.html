@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gửi bẹn Biển❤️</title>
+    <title>Gửi bẹn Biển ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500&display=swap" rel="stylesheet">
     <style>
         body {
             margin: 0;
@@ -11,105 +12,154 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background: #ffe6e6;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0b0d17; /* Màu nền tối để hiệu ứng lung linh hơn */
+            font-family: 'Quicksand', sans-serif;
             overflow: hidden;
-            text-align: center;
+            color: white;
+        }
+
+        /* Hiệu ứng các đốm sáng lấp lánh (Fireflies) */
+        .firefly {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #ff4d6d;
+            border-radius: 50%;
+            filter: blur(1px);
+            box-shadow: 0 0 10px #ff4d6d, 0 0 20px #ff4d6d;
+            animation: move linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes move {
+            0% { transform: translateY(0) translateX(0); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-100vh) translateX(50px); opacity: 0; }
         }
 
         .container {
-            background: white;
-            padding: 30px;
-            border-radius: 20px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
             z-index: 10;
+            padding: 20px;
         }
 
-        h1 { color: #ff4d6d; }
-        
-        .buttons {
-            margin-top: 20px;
-            position: relative;
-            height: 50px;
-        }
-
-        button {
-            padding: 10px 25px;
-            font-size: 18px;
-            border-radius: 10px;
-            border: none;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-
-        #yesBtn {
-            background-color: #ff4d6d;
-            color: white;
-            margin-right: 10px;
-        }
-
-        #noBtn {
-            background-color: #6c757d;
-            color: white;
-            position: absolute;
-        }
-
-        /* Hiệu ứng trái tim rơi */
-        .heart {
-            position: absolute;
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4em;
             color: #ff4d6d;
-            font-size: 20px;
-            animation: fall linear forwards;
+            text-shadow: 0 0 20px rgba(255, 77, 109, 0.5);
+            margin-bottom: 10px;
+            opacity: 0;
+            animation: fadeIn 2s forwards;
         }
 
-        @keyframes fall {
-            to { transform: translateY(100vh); }
+        .content {
+            font-size: 1.5em;
+            line-height: 1.8;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0;
+            animation: fadeIn 2s forwards 1s; /* Hiện trễ 1s */
+        }
+
+        .photo-frame {
+            margin-top: 30px;
+            display: inline-block;
+            padding: 10px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2);
+            transform: rotate(-3deg);
+            opacity: 0;
+            animation: slideUp 1.5s forwards 2.5s; /* Hiện trễ 2.5s */
+        }
+
+        .photo-frame img {
+            width: 250px;
+            height: auto;
+            border-radius: 5px;
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px) rotate(-3deg); opacity: 0; }
+            to { transform: translateY(0) rotate(-3deg); opacity: 1; }
+        }
+
+        /* Nút để bật nhạc (Tránh chính sách chặn autoplay) */
+        #music-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(255, 77, 109, 0.2);
+            border: 1px solid #ff4d6d;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 12px;
         }
     </style>
 </head>
 <body>
 
+    <audio id="bgMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
+    </audio>
+    <button id="music-control" onclick="toggleMusic()">🎵 Bật Nhạc</button>
+
     <div class="container">
-        <h1 id="question">Làm người yêu mình nhé? ❤️</h1>
-        <div class="buttons">
-            <button id="yesBtn">Đồng ý</button>
-            <button id="noBtn">Không</button>
+        <h1>Happy Valentine, My Love! ❤️</h1>
+        <div class="content">
+            Chào em, công chúa nhỏ của anh!<br>
+            Cảm ơn em đã xuất hiện và làm thế giới của anh trở nên rực rỡ hơn bao giờ hết. 
+            Chúc em một ngày Valentine thật ấm áp và luôn cười thật tươi nhé. 
+            Mãi yêu em! 
+        </div>
+        
+        <div class="photo-frame">
+            <img src="https://i.ibb.co/Yj54t71/cute-couple.jpg" alt="Chúng mình">
         </div>
     </div>
 
     <script>
-        const noBtn = document.getElementById('noBtn');
-        const yesBtn = document.getElementById('yesBtn');
-        const question = document.getElementById('question');
+        // Tạo hiệu ứng đốm sáng lấp lánh
+        function createFirefly() {
+            const firefly = document.createElement('div');
+            firefly.className = 'firefly';
+            document.body.appendChild(firefly);
 
-        // 1. Logic nút "Không" chạy trốn
-        noBtn.addEventListener('mouseover', () => {
-            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
-            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            const size = Math.random() * 5 + 2 + 'px';
+            firefly.style.width = size;
+            firefly.style.height = size;
             
-            noBtn.style.left = `${x}px`;
-            noBtn.style.top = `${y}px`;
-        });
+            firefly.style.left = Math.random() * 100 + 'vw';
+            firefly.style.top = Math.random() * 100 + 'vh';
+            
+            const duration = Math.random() * 10 + 5 + 's';
+            firefly.style.animationDuration = duration;
 
-        // 2. Logic khi bấm "Đồng ý"
-        yesBtn.addEventListener('click', () => {
-            question.innerHTML = "Mình biết mà! Yêu bạn nhiều lắm! ❤️";
-            document.querySelector('.buttons').style.display = 'none';
-            createHearts();
-        });
+            setTimeout(() => {
+                firefly.remove();
+            }, 15000);
+        }
 
-        // 3. Tạo hiệu ứng trái tim rơi
-        function createHearts() {
-            setInterval(() => {
-                const heart = document.createElement('div');
-                heart.classList.add('heart');
-                heart.innerHTML = '❤️';
-                heart.style.left = Math.random() * 100 + 'vw';
-                heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
-                document.body.appendChild(heart);
+        setInterval(createFirefly, 200);
 
-                setTimeout(() => { heart.remove(); }, 5000);
-            }, 100);
+        // Xử lý nhạc
+        const music = document.getElementById('bgMusic');
+        function toggleMusic() {
+            if (music.paused) {
+                music.play();
+                document.getElementById('music-control').innerText = "⏸ Tắt Nhạc";
+            } else {
+                music.pause();
+                document.getElementById('music-control').innerText = "🎵 Bật Nhạc";
+            }
         }
     </script>
 </body>
