@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gửi bẹn Biển ❤️</title>
+    <title>Gửi babi npin❤️</title>
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500&display=swap" rel="stylesheet">
     <style>
         body {
@@ -12,13 +12,13 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background: #0b0d17; /* Màu nền tối để hiệu ứng lung linh hơn */
+            background: #0b0d17;
             font-family: 'Quicksand', sans-serif;
             overflow: hidden;
             color: white;
         }
 
-        /* Hiệu ứng các đốm sáng lấp lánh (Fireflies) */
+        /* Hiệu ứng đốm sáng lấp lánh */
         .firefly {
             position: absolute;
             width: 4px;
@@ -59,7 +59,7 @@
             max-width: 600px;
             margin: 0 auto;
             opacity: 0;
-            animation: fadeIn 2s forwards 1s; /* Hiện trễ 1s */
+            animation: fadeIn 2s forwards 1s;
         }
 
         .photo-frame {
@@ -71,11 +71,11 @@
             box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2);
             transform: rotate(-3deg);
             opacity: 0;
-            animation: slideUp 1.5s forwards 2.5s; /* Hiện trễ 2.5s */
+            animation: slideUp 1.5s forwards 2.5s;
         }
 
         .photo-frame img {
-            width: 250px;
+            width: 280px; /* Bạn có thể chỉnh lại độ rộng ảnh ở đây */
             height: auto;
             border-radius: 5px;
             display: block;
@@ -90,7 +90,6 @@
             to { transform: translateY(0) rotate(-3deg); opacity: 1; }
         }
 
-        /* Nút để bật nhạc (Tránh chính sách chặn autoplay) */
         #music-control {
             position: fixed;
             bottom: 20px;
@@ -113,43 +112,35 @@
     <button id="music-control" onclick="toggleMusic()">🎵 Bật Nhạc</button>
 
     <div class="container">
-        <h1>Happy Valentine, My Love! ❤️</h1>
+        <h1>Happy Valentine! ❤️</h1>
+        
         <div class="content">
-            Chào bẹn, mình là pu đây!<br>
-            Thanks babi đã cùng anh đi qua khoảng thời gian khá dài và nhiều chông gai. Chúc em valentine vui vẻ và hạnh phúc nhé!!!
-            Mãi yêu em! 
+            Thanks babi vì đã bên anh suốt thời gian qua và vượt qua ngàn chông gai. <br>
+            Chúc em ngày Valentine hạnh phúc nhé!!! <br><br>
+            <strong>Love u</strong>
         </div>
         
         <div class="photo-frame">
-            <img src="https://i.ibb.co/Yj54t71/cute-couple.jpg" alt="Chúng mình">
+            <img src="TÊN-ẢNH-CỦA-BẠN.jpg" alt="Ảnh kỷ niệm của chúng mình">
         </div>
     </div>
 
     <script>
-        // Tạo hiệu ứng đốm sáng lấp lánh
         function createFirefly() {
             const firefly = document.createElement('div');
             firefly.className = 'firefly';
             document.body.appendChild(firefly);
-
             const size = Math.random() * 5 + 2 + 'px';
             firefly.style.width = size;
             firefly.style.height = size;
-            
             firefly.style.left = Math.random() * 100 + 'vw';
             firefly.style.top = Math.random() * 100 + 'vh';
-            
             const duration = Math.random() * 10 + 5 + 's';
             firefly.style.animationDuration = duration;
-
-            setTimeout(() => {
-                firefly.remove();
-            }, 15000);
+            setTimeout(() => { firefly.remove(); }, 15000);
         }
-
         setInterval(createFirefly, 200);
 
-        // Xử lý nhạc
         const music = document.getElementById('bgMusic');
         function toggleMusic() {
             if (music.paused) {
@@ -163,4 +154,3 @@
     </script>
 </body>
 </html>
-
